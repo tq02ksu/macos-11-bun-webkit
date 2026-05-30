@@ -183,8 +183,12 @@ if (DEFINED ENV{ICU_INCLUDE_DIRS})
 endif ()
 
 find_package(ICU 60.2 REQUIRED COMPONENTS data i18n uc)
-if (APPLE)
+if (APPLE AND NOT BUN_EXTERNAL_ICU)
     add_definitions(-DU_DISABLE_RENAMING=1)
+endif ()
+
+if (BUN_EXTERNAL_ICU)
+    add_definitions(-DBUN_EXTERNAL_ICU=1)
 endif ()
 
 if (USE_LIBBACKTRACE)
